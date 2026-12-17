@@ -1587,7 +1587,8 @@ class Session:
             #there is no built-in steam.exe here: steam.exe is the Windows Steam client
             self.dlloverrides.pop("steam.exe", None)
 
-        if os.environ.get("SteamGameId", 0) not in ["2767030", "2274200"]:
+        #MetalSharp Wine's opencl.dll is MetalCL, OpenCL on Metal, which games can use
+        if not IS_DARWIN and os.environ.get("SteamGameId", 0) not in ["2767030", "2274200"]:
             self.dlloverrides["opencl"] = "n,d"
 
         self.compat_config = default_compat_config()
